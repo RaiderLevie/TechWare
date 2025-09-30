@@ -1,0 +1,174 @@
+'use client';
+
+import { useState } from 'react';
+import Link from 'next/link';
+
+export default function Navbar() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const toggleMenu = () => {
+    setIsMenuOpen(!isMenuOpen);
+  };
+
+  return (
+    <nav className="bg-gray-900/90 backdrop-blur-md border-b border-gray-700/50 sticky top-0 z-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-16">
+          {/* Logo */}
+          <div className="flex-shrink-0">
+            <Link href="/" className="flex items-center space-x-2">
+              <div className="w-8 h-8 bg-gradient-to-br from-red-600 to-red-800 rounded-lg flex items-center justify-center">
+                <span className="text-white font-bold text-sm">T</span>
+              </div>
+              <span className="text-xl font-bold bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
+                TechWare
+              </span>
+            </Link>
+          </div>
+
+          {/* Desktop Navigation */}
+          <div className="hidden md:block">
+            <div className="ml-10 flex items-baseline space-x-8">
+              <Link
+                href="/"
+                className="text-gray-300 hover:text-red-400 px-3 py-2 text-sm font-medium transition-colors duration-200"
+              >
+                Home
+              </Link>
+              <Link
+                href="/services"
+                className="text-gray-300 hover:text-red-400 px-3 py-2 text-sm font-medium transition-colors duration-200"
+              >
+                Services
+              </Link>
+              <Link
+                href="/portfolio"
+                className="text-gray-300 hover:text-red-400 px-3 py-2 text-sm font-medium transition-colors duration-200"
+              >
+                Portfolio
+              </Link>
+              <Link
+                href="/about"
+                className="text-gray-300 hover:text-red-400 px-3 py-2 text-sm font-medium transition-colors duration-200"
+              >
+                About
+              </Link>
+              <Link
+                href="/contact"
+                className="text-gray-300 hover:text-red-400 px-3 py-2 text-sm font-medium transition-colors duration-200"
+              >
+                Contact
+              </Link>
+            </div>
+          </div>
+
+          {/* CTA Button */}
+          <div className="hidden md:block">
+            <Link
+              href="/quote"
+              className="bg-gradient-to-r from-red-600 to-red-800 text-white px-6 py-2 rounded-full text-sm font-medium hover:from-red-700 hover:to-red-900 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+            >
+              Get Quote
+            </Link>
+          </div>
+
+          {/* Mobile menu button */}
+          <div className="md:hidden">
+            <button
+              onClick={toggleMenu}
+              className="inline-flex items-center justify-center p-2 rounded-md text-gray-300 hover:text-red-400 hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-red-500 transition-colors duration-200"
+              aria-expanded="false"
+            >
+              <span className="sr-only">Open main menu</span>
+              {!isMenuOpen ? (
+                <svg
+                  className="block h-6 w-6"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M4 6h16M4 12h16M4 18h16"
+                  />
+                </svg>
+              ) : (
+                <svg
+                  className="block h-6 w-6"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M6 18L18 6M6 6l12 12"
+                  />
+                </svg>
+              )}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile menu */}
+      {isMenuOpen && (
+        <div className="md:hidden">
+          <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-gray-900/95 backdrop-blur-md border-t border-gray-700/50">
+            <Link
+              href="/"
+              className="text-gray-300 hover:text-red-400 block px-3 py-2 text-base font-medium transition-colors duration-200"
+              onClick={() => setIsMenuOpen(false)}
+            >
+              Home
+            </Link>
+            <Link
+              href="/services"
+              className="text-gray-300 hover:text-red-400 block px-3 py-2 text-base font-medium transition-colors duration-200"
+              onClick={() => setIsMenuOpen(false)}
+            >
+              Services
+            </Link>
+            <Link
+              href="/portfolio"
+              className="text-gray-300 hover:text-red-400 block px-3 py-2 text-base font-medium transition-colors duration-200"
+              onClick={() => setIsMenuOpen(false)}
+            >
+              Portfolio
+            </Link>
+            <Link
+              href="/about"
+              className="text-gray-300 hover:text-red-400 block px-3 py-2 text-base font-medium transition-colors duration-200"
+              onClick={() => setIsMenuOpen(false)}
+            >
+              About
+            </Link>
+            <Link
+              href="/contact"
+              className="text-gray-300 hover:text-red-400 block px-3 py-2 text-base font-medium transition-colors duration-200"
+              onClick={() => setIsMenuOpen(false)}
+            >
+              Contact
+            </Link>
+            <div className="pt-4 pb-3 border-t border-gray-700">
+              <Link
+                href="/quote"
+                className="bg-gradient-to-r from-red-600 to-red-800 text-white block px-3 py-2 rounded-full text-base font-medium hover:from-red-700 hover:to-red-900 transition-all duration-200 text-center"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Get Quote
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+    </nav>
+  );
+}
