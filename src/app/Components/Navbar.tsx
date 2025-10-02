@@ -35,30 +35,30 @@ export default function Navbar() {
               >
                 Home
               </Link>
-              <Link
-                href="/services"
-                className="text-gray-300 hover:text-red-400 px-3 py-2 text-sm font-medium transition-colors duration-200"
+              <a
+                href="#services"
+                className="text-gray-300 hover:text-red-400 px-3 py-2 text-sm font-medium transition-colors duration-200 cursor-pointer"
               >
                 Services
-              </Link>
-              <Link
-                href="/portfolio"
-                className="text-gray-300 hover:text-red-400 px-3 py-2 text-sm font-medium transition-colors duration-200"
+              </a>
+              <a
+                href="#portfolio"
+                className="text-gray-300 hover:text-red-400 px-3 py-2 text-sm font-medium transition-colors duration-200 cursor-pointer"
               >
                 Portfolio
-              </Link>
-              <Link
-                href="/about"
-                className="text-gray-300 hover:text-red-400 px-3 py-2 text-sm font-medium transition-colors duration-200"
+              </a>
+              <a
+                href="#about"
+                className="text-gray-300 hover:text-red-400 px-3 py-2 text-sm font-medium transition-colors duration-200 cursor-pointer"
               >
                 About
-              </Link>
-              <Link
-                href="/contact"
-                className="text-gray-300 hover:text-red-400 px-3 py-2 text-sm font-medium transition-colors duration-200"
+              </a>
+              <a
+                href="#contact"
+                className="text-gray-300 hover:text-red-400 px-3 py-2 text-sm font-medium transition-colors duration-200 cursor-pointer"
               >
                 Contact
-              </Link>
+              </a>
             </div>
           </div>
 
@@ -129,34 +129,34 @@ export default function Navbar() {
             >
               Home
             </Link>
-            <Link
-              href="/services"
-              className="text-gray-300 hover:text-red-400 block px-3 py-2 text-base font-medium transition-colors duration-200"
+            <a
+              href="#services"
+              className="text-gray-300 hover:text-red-400 block px-3 py-2 text-base font-medium transition-colors duration-200 cursor-pointer"
               onClick={() => setIsMenuOpen(false)}
             >
               Services
-            </Link>
-            <Link
-              href="/portfolio"
-              className="text-gray-300 hover:text-red-400 block px-3 py-2 text-base font-medium transition-colors duration-200"
+            </a>
+            <a
+              href="#portfolio"
+              className="text-gray-300 hover:text-red-400 block px-3 py-2 text-base font-medium transition-colors duration-200 cursor-pointer"
               onClick={() => setIsMenuOpen(false)}
             >
               Portfolio
-            </Link>
-            <Link
-              href="/about"
-              className="text-gray-300 hover:text-red-400 block px-3 py-2 text-base font-medium transition-colors duration-200"
+            </a>
+            <a
+              href="#about"
+              className="text-gray-300 hover:text-red-400 block px-3 py-2 text-base font-medium transition-colors duration-200 cursor-pointer"
               onClick={() => setIsMenuOpen(false)}
             >
               About
-            </Link>
-            <Link
-              href="/contact"
-              className="text-gray-300 hover:text-red-400 block px-3 py-2 text-base font-medium transition-colors duration-200"
+            </a>
+            <a
+              href="#contact"
+              className="text-gray-300 hover:text-red-400 block px-3 py-2 text-base font-medium transition-colors duration-200 cursor-pointer"
               onClick={() => setIsMenuOpen(false)}
             >
               Contact
-            </Link>
+            </a>
             <div className="pt-4 pb-3 border-t border-gray-700">
               <Link
                 href="/quote"
